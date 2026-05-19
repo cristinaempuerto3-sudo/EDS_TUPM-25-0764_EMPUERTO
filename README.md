@@ -2,15 +2,11 @@
 
 ## Project Description
 
-This project analyzes CNC machining data from two datasets (Exp1 and Exp2) to study how machining parameters affect surface roughness (Ra).
+This project implements a Python-based engineering data pipeline for analyzing CNC machining surface roughness using experimental telemetry data. It follows a structured workflow: data ingestion, cleaning, filtering, statistical analysis, and visualization.
 
+Two datasets (Exp1 and Exp2) are merged and preprocessed by removing missing values and duplicates. A unique filter based on tool condition (TCond) and cutting speed (vc) is applied to isolate relevant machining scenarios.
 
-The workflow includes:
-- Loading and merging datasets
-- Cleaning data (removing duplicates and checking missing values)
-- Applying a unique filter (TCond = 0.1)
-- Computing basic statistics
-- Generating graphs and animations
+The system computes key statistical measures such as mean, median, variance, standard deviation, skewness, and outlier detection, and performs correlation and group comparison analyses to study the relationship between machining parameters (ap, vc, f) and surface roughness (Ra).
 
 ---
 
@@ -22,16 +18,3 @@ pip install pandas numpy matplotlib seaborn pillow
 Run the program:
 python main.py
 
----
-
-## Output
-
-After running the program, the following files will be created:
-
-**data/**
-- dataset_original.csv
-- dataset_cleaned.csv
-
-**outputs/**
-- PNG graphs (histogram, scatter plot, heatmap)
-- GIF animations (Ra trend, Feed rate vs Ra)
